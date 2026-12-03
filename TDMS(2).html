@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tribal Document Management System</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#eef2f7;color:#1e293b}
+header{background:linear-gradient(90deg,#14532d,#166534);color:white;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+.logo-wrap{display:flex;align-items:center;gap:12px}
+.logo-img{width:56px;height:56px;border-radius:50%;background:#fff;object-fit:cover;border:3px solid #fbbf24}.clickable-logo{cursor:zoom-in}.logo-modal{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px}.logo-modal img{max-width:85vw;max-height:75vh;object-fit:contain;background:#fff;padding:12px;border-radius:18px}.logo-modal button{cursor:pointer}.clickable-logo{cursor:zoom-in}.logo-modal{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px}.logo-modal img{max-width:85vw;max-height:75vh;object-fit:contain;background:#fff;padding:12px;border-radius:18px}.logo-modal button{cursor:pointer}
+.logo-text h2{margin:0;font-size:21px;line-height:1.1}
+.logo-text small{opacity:.85}
+
+/* TRIBAL THEME COVER AND AUTH */
+header #language{order:2;margin-left:auto!important} header .logo-wrap{order:1} #authPage .login-page{background-image:url('sikka.jpg.jpeg')}
+#coverPage{min-height:100vh;background:url('sikka.jpg.jpeg') center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center;padding:clamp(18px,4vw,48px);text-align:left;color:white}
+#coverPage::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(20,50,30,.68),rgba(0,0,0,.52))}
+.cover-content{position:relative;z-index:1;width:min(1120px,100%);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,48px);align-items:center;background:rgba(8,30,19,.45);padding:clamp(22px,4vw,48px);border:1px solid rgba(255,255,255,.35);border-radius:22px;backdrop-filter:blur(4px);box-shadow:0 18px 55px #0004}.cover-copy{min-width:0}.cover-art{width:100%;max-width:480px;margin:auto;background:linear-gradient(145deg,#f4e8c9,#d8e8d5);border-radius:20px;padding:18px;box-shadow:0 12px 35px #0003}.cover-content h1{letter-spacing:.5px}.cover-copy .cover-kicker{font-weight:800;letter-spacing:2px;color:#fbbf24;font-size:14px}.cover-copy p{max-width:620px}.cover-art-caption{text-align:center;color:#14532d;font-weight:700;margin-top:10px}
+@media(max-width:760px){.cover-content{grid-template-columns:1fr;text-align:center}.cover-art{max-width:380px}.cover-controls{justify-content:center}}
+.cover-content h1{font-size:clamp(24px,4vw,40px);margin:10px 0;color:#fff}
+.cover-content p{font-size:18px;line-height:1.6}
+.cover-controls{display:flex;justify-content:center;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.cover-controls select{width:auto;min-width:145px;margin:0}
+.cover-start{background:#fbbf24!important;color:#14532d!important;font-size:17px;padding:14px 28px!important}
+/* LOGIN BACKSIDE TITLE */
+.login-page,.register-page{min-height:calc(100vh - 76px);background:url('sikka.jpg.jpeg') no-repeat center center;background-size:cover;background-position:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;position:relative}
+.login-page::before,.register-page::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(20,50,30,.58),rgba(0,0,0,.48))}
+.back-title{position:relative;z-index:1;text-align:center;color:white;margin-bottom:15px;text-shadow:0 2px 10px #000}
+.back-title h1{margin:0;font-size:32px;line-height:1.1;letter-spacing:1px}
+.back-title p{margin:6px 0 0;font-size:15px;opacity:.95}
+.back-title span{display:inline-block;background:#fbbf24;color:#14532d;padding:4px 14px;border-radius:20px;font-weight:800;font-size:13px;margin-top:8px}
+
+.app-bg{background:url('sikka.jpg.jpeg') no-repeat center center;background-size:cover;background-position:center;background-attachment:fixed;min-height:calc(100vh - 76px)}
+.app-bg .container{background:rgba(255,255,255,0.92);border-radius:14px}
+.auth{position:relative;z-index:1;width:100%;max-width:480px;margin:10px auto}
+.card{background:white;padding:22px;border-radius:14px;box-shadow:0 4px 18px #0003;margin-bottom:18px}
+.login-card,.register-card{background:rgba(255,255,255,0.98)}
+.login-logo{text-align:center}
+.login-logo img{width:80px;height:80px;border-radius:50%;object-fit:cover;border:4px solid #fbbf24}
+.login-logo h3{margin:10px 0 2px;color:#14532d}
+.login-logo p{margin:0;color:#64748b;font-size:13px}
+button{border:0;padding:11px 16px;border-radius:8px;cursor:pointer;background:#15803d;color:white;margin:3px;font-weight:600}
+button:hover{background:#166534}
+input,select{width:100%;padding:11px;margin:7px 0 5px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:15px;background:#fff}
+input:focus,select:focus{outline:none;border-color:#15803d}
+label{font-weight:700;font-size:14px}
+.container{max-width:1100px;margin:22px auto;padding:15px}
+.hidden{display:none!important}
+nav{background:#166534;padding:10px;display:flex;gap:7px;flex-wrap:wrap;position:sticky;top:76px;z-index:9}
+nav button{background:#14532d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.stat{background:#dcfce7;padding:20px;border-radius:10px;text-align:center}
+.stat h2{color:#166534;margin:5px 0}
+table{width:100%;border-collapse:collapse;background:white}
+th,td{padding:11px;border:1px solid #e2e8f0;text-align:left}
+th{background:#dcfce7}
+.small{font-size:13px;color:#64748b}
+.err{color:#dc2626;font-size:13px;min-height:18px;margin:2px 0 8px;font-weight:600}
+.ok{color:#166534;font-size:13px;font-weight:600}
+.danger{background:#dc2626}.blue{background:#2563eb}
+.badge{padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.badge.Pending{background:#fef3c7;color:#92400e}.badge.Approved{background:#dcfce7;color:#166534}.badge.Rejected{background:#fee2e2;color:#991b1b}
+.profile-wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.profile-photo{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid #dcfce7;background:#f1f5f9}
+.photo-preview{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #dcfce7;display:none;margin:8px 0}
+.hint{font-size:12px;color:#64748b}
+.footer{text-align:center;padding:14px;color:#64748b;font-size:13px}
+.row2{display:flex;gap:10px}.row2>div{flex:1}\n@media(max-width:600px){.row2{flex-direction:column;gap:0}header{gap:10px}.logo-text h2{font-size:17px}.back-title h1{font-size:25px}.container{padding:9px}th,td{padding:8px;font-size:13px}}
+
+/* Consistent cover background across cover, login, registration and application pages */
+#authPage .login-page,#registerPage .register-page,#forgotPage .register-page{
+ background-image:url('sikka.jpg.jpeg')!important;background-repeat:no-repeat!important;background-position:center!important;background-size:cover!important;
+}
+/* Visual-only app-page theme: preserve existing spacing/layout and controls */
+body:has(> header) .container{background:url('sikka.jpg.jpeg') center/cover no-repeat;position:relative;border-radius:14px;color:#fff}
+body:has(> header) .container::before{content:"";position:absolute;inset:0;background:rgba(8,30,19,.64);border-radius:14px;pointer-events:none}
+body:has(> header) .container>nav,body:has(> header) .container>section,body:has(> header) .container>.card,body:has(> header) .container>*{position:relative;z-index:1}
+body:has(> header) .container .card{background:rgba(8,30,19,.58);color:#fff;border:1px solid rgba(255,255,255,.24)}
+body:has(> header) .container h1,body:has(> header) .container h2,body:has(> header) .container h3,body:has(> header) .container h4,body:has(> header) .container label,body:has(> header) .container p,body:has(> header) .container .hint{color:#fff}
+/* Tables and status names use high contrast so they remain readable over the themed background */
+body:has(> header) .container table{background:rgba(255,255,255,.97);color:#111827;border-radius:8px;overflow:hidden}
+body:has(> header) .container th{background:#dcfce7!important;color:#14532d!important;font-weight:800}
+body:has(> header) .container td{background:rgba(255,255,255,.97);color:#111827!important}
+body:has(> header) .container td a{color:#064e3b!important;font-weight:700;text-decoration:underline}
+body:has(> header) .container .badge.Pending{background:#fef3c7;color:#78350f!important}
+body:has(> header) .container .badge.Approved{background:#dcfce7;color:#14532d!important}
+body:has(> header) .container .badge.Rejected{background:#fee2e2;color:#7f1d1d!important}
+body:has(> header) .container input,body:has(> header) .container select,body:has(> header) .container textarea{background:#fff;color:#1e293b}
+body:has(> header) .container .stat{background:rgba(220,252,231,.96);color:#14532d}
+body:has(> header) .container .stat h2,body:has(> header) .container .stat span{color:#14532d!important}
+
+</style>
+</head>
+<body>
+<div id="coverPage"><div class="cover-content" style="display:block;max-width:900px;text-align:center;background:rgba(8,30,19,.48);margin-left:2%;margin-right:auto">
+<div class="cover-copy"><div class="cover-kicker" data-i18n="coverKicker">TRIBAL WELFARE DIGITAL SERVICES</div>
+<h1 data-i18n="coverTitle">TRIBAL DOCUMENT MANAGEMENT SYSTEM</h1>
+<p data-i18n="coverSub">Tribal Welfare Digital Services • Andhra Pradesh</p>
+
+<div class="cover-controls"><label for="coverLanguage" style="color:white" data-i18n="languageLabel">Language</label>
+<select id="coverLanguage" onchange="setCoverLanguage(this.value)"><option value="en">English</option><option value="te">తెలుగు</option></select>
+<button class="cover-start" onclick="enterLogin()" data-i18n="coverStart">Login</button></div></div>
+</div></div>
+<header class="hidden">
+<div class="logo-wrap">
+<img src="www.jpg.jpeg" class="logo-img clickable-logo" alt="TDMS Logo" onclick="openLogoModal()" title="Click to enlarge">
+<div class="logo-text"><h2 data-i18n="coverTitle">Tribal Document Management System</h2><small data-i18n="subtitle">Tribal Welfare Digital Services</small></div>
+</div>
+<select id="language" onchange="changeLanguage()" style="width:140px;margin:0;margin-left:auto"><option value="en">English</option><option value="te">తెలుగు</option></select>
+</header>
+<div id="logoModal" class="hidden logo-modal" onclick="closeLogoModal()"><img src="www.jpg.jpeg" alt="TDMS Logo enlarged"><button onclick="closeLogoModal()" data-i18n="close">Close</button></div>
+
+<!-- LOGIN PAGE - BACKSIDE TITLE -->
+<div id="authPage" class="hidden"><div class="login-page">
+<button type="button" onclick="backToCover()" data-i18n="backToCover" style="position:absolute;top:18px;left:18px;z-index:2;background:#fbbf24;color:#14532d;font-weight:700">← Back</button>
+<div class="back-title hidden">
+<h1 data-i18n="coverTitle">TRIBAL DOCUMENT MANAGEMENT SYSTEM</h1>
+<p data-i18n="coverSub">Tribal Welfare Digital Services • Andhra Pradesh</p>
+<span>🌿 TDMS • DIGITAL INDIA</span>
+</div>
+<div class="auth hidden" id="loginContent"><div class="card login-card">
+<div class="login-logo"><img src="www.jpg.jpeg" alt="TDMS"><h3 data-i18n="loginLogoText">TDMS</h3><p data-i18n="subtitle">Tribal Welfare Digital Services</p></div>
+<h2 data-i18n="login" style="text-align:center">Sign In</h2>
+<div id="message" class="ok"></div>
+<label data-i18n="loginIdLabel">Login ID (Email / Employee ID / Admin)</label>
+<input type="text" id="loginEmail" placeholder="Email, Employee ID or admin" data-i18n-placeholder="loginIdPlaceholder">
+<div id="loginEmailErr" class="err"></div><div class="hint" data-i18n="loginHint">Citizen: Email | Officer: assigned Employee ID | Admin: admin</div>
+<label data-i18n="password">Password</label>
+<input type="password" id="loginPassword" placeholder="At least 8 characters" minlength="8" maxlength="32" data-i18n-placeholder="passwordPlaceholder" minlength="8" maxlength="32">
+<div id="loginPassErr" class="err"></div>
+<div class="hint" data-i18n="passHint">Password must contain 8 to 32 characters</div>
+<button onclick="login()" data-i18n="loginBtn" style="width:100%">Sign In</button>
+<button class="blue" onclick="showRegister()" data-i18n="registerBtn" style="width:100%">Sign Up</button>
+<button type="button" onclick="showForgotPassword()" data-i18n="forgotBtn" style="width:100%;background:#64748b">Forgot Password?</button>
+
+</div></div></div></div>
+
+<!-- FORGOT PASSWORD PAGE -->
+<div id="forgotPage" class="hidden"><div class="register-page"><div class="auth"><div class="card register-card">
+<div class="login-logo"><h3>Reset Password</h3><p>Verify your registered details</p></div>
+<label>Registered Email or Employee ID</label><input id="resetLoginId" placeholder="Enter email or Employee ID">
+<label>Registered Mobile Number</label><input id="resetMobile" maxlength="10" placeholder="10-digit mobile" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+<div id="resetErr" class="err"></div>
+<button onclick="verifyResetDetails()" style="width:100%">Verify Details</button>
+<div id="resetPasswordWrap" class="hidden"><label>New Password</label><input id="newResetPassword" type="password" minlength="8" maxlength="32" placeholder="8-32 characters"><label>Confirm New Password</label><input id="confirmResetPassword" type="password" minlength="8" maxlength="32" placeholder="Re-enter password"><div id="resetPassErr" class="err"></div><button onclick="saveResetPassword()" style="width:100%">Reset Password</button></div>
+<button class="danger" onclick="showLogin()" style="width:100%">Back to Login</button>
+<p class="hint">Demo feature: this checks details stored in this browser only; it does not send an OTP.</p>
+</div></div></div></div>
+
+<!-- REGISTER PAGE - BACKSIDE TITLE -->
+<div id="registerPage" class="hidden"><div class="register-page">
+<div class="back-title"><h1 data-i18n="coverTitle">TRIBAL DOCUMENT MANAGEMENT SYSTEM</h1><p>Create Your Account - Join TDMS</p></div>
+<div class="auth"><div class="card register-card">
+<div class="login-logo"><img src="www.jpg.jpeg" alt="TDMS"><h3>🌿 Create Account</h3><p>Join Tribal Welfare Digital Services</p></div>
+<h2 data-i18n="regTitle" style="text-align:center;margin:12px 0 5px">User Registration</h2>
+<label data-i18n="fullName">Full Name</label>
+<input id="regName" placeholder="Enter full name - Alphabets only" data-i18n-placeholder="namePlaceholder" oninput="this.value=this.value.replace(/[^A-Za-z ]/g,'')">
+<div id="regNameErr" class="err"></div>
+<label data-i18n="mobile">Mobile Number</label>
+<input id="regMobile" maxlength="10" placeholder="10 digit - 6/7/8/9" data-i18n-placeholder="mobilePlaceholder" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+<div id="regMobileErr" class="err"></div>
+<label data-i18n="email">Email</label>
+<input id="regEmail" type="email" placeholder="example@gmail.com" data-i18n-placeholder="emailPlaceholder">
+<div id="regEmailErr" class="err"></div>
+<label data-i18n="password">Password</label>
+<input id="regPassword" type="password" placeholder="At least 8 characters" minlength="8" maxlength="32">
+<div id="regPassErr" class="err"></div>
+<label data-i18n="role">Role</label>
+<select id="regRole" onchange="toggleEmployeeId()"><option value="Citizen">Citizen</option><option value="Admin">Admin</option><option value="Officer">Officer</option></select>
+<div id="employeeIdWrap" class="hidden"><label>Employee ID</label><input id="regEmployeeId" type="text" placeholder="Enter your assigned Employee ID"><div id="regEmployeeIdErr" class="err"></div></div>
+<label data-i18n="capture">📸 Capture Image / Live Photo</label>
+<input type="file" id="regPhoto" accept="image/*" capture="user" onchange="previewPhoto(event)">
+<img id="photoPreview" class="photo-preview">
+<div class="hint" data-i18n="photoHint">Take live photo or choose from gallery. This photo will show in Profile.</div>
+<div id="regPhotoErr" class="err"></div>
+<button onclick="registerUser()" data-i18n="createAcc" style="width:100%">Create Account</button>
+<button class="danger" onclick="showLogin()" data-i18n="backLogin" style="width:100%">Back to Login</button>
+</div></div></div></div>
+
+<div id="appPage" class="hidden"><div class="app-bg">
+<nav>
+<button onclick="showSection('dashboard')" data-i18n="navDash">Dashboard</button>
+<button onclick="showSection('upload')" data-i18n="navUpload">Upload Documents</button>
+<button onclick="showSection('applications')" data-i18n="navScheme">Scheme Applications</button>
+<button onclick="showSection('documents')" data-i18n="navDocs">Documents</button>
+<button onclick="showSection('verify')" id="verifyNav" data-i18n="navVerify">Verification</button>
+<button onclick="showSection('reports')" data-i18n="navReports">Reports</button>
+<button onclick="showSection('profile')" data-i18n="navProfile">Profile</button>
+<button class="danger" onclick="logout()" data-i18n="logout">Logout</button>
+</nav>
+<div class="container">
+<section id="dashboard" class="page"><div class="card"><h2 data-i18n="welcome">Welcome to Dashboard</h2><p data-i18n="subtitle">Tribal Welfare Digital Services</p><p id="userInfo"></p></div>
+<div class="grid"><div class="stat"><h2 id="totalCount">0</h2><span data-i18n="total">Total Documents</span></div><div class="stat"><h2 id="pendingCount">0</h2><span data-i18n="pending">Pending</span></div><div class="stat"><h2 id="approvedCount">0</h2><span data-i18n="approved">Approved</span></div><div class="stat"><h2 id="rejectedCount">0</h2><span data-i18n="rejected">Rejected</span></div></div></section>
+<section id="upload" class="page hidden"><div class="card">
+<h2 data-i18n="uploadTitle">Upload Tribal Documents</h2>
+<label data-i18n="applicant">Applicant Name</label>
+<input id="applicantName" placeholder="Same as Registered Name" data-i18n-placeholder="applicantPlaceholder" oninput="this.value=this.value.replace(/[^A-Za-z ]/g,'')">
+<div id="appNameErr" class="err"></div><div class="hint" data-i18n="appHint">Must match your registered name</div>
+<label data-i18n="docType">Document Type</label>
+<select id="docType"><option>Aadhaar Card</option><option>Caste Certificate</option><option>Income Certificate</option><option>Residence Certificate</option><option>Tribal Certificate</option><option>Land Document</option><option>Other</option></select>
+<label data-i18n="district">District</label><select id="district" onchange="loadMandals()"></select>
+<label data-i18n="mandal">Mandal</label><select id="mandal"></select>
+<label data-i18n="village">Village</label>
+<input id="village" placeholder="Enter village - Alphabets only" data-i18n-placeholder="villagePlaceholder" oninput="this.value=this.value.replace(/[^A-Za-z ]/g,'')">
+<div id="villageErr" class="err"></div>
+<label data-i18n="pincode">PIN Code</label>
+<input id="pincode" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="Enter 6-digit PIN Code" data-i18n-placeholder="pincodePlaceholder" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)">
+<div id="pincodeErr" class="err"></div>
+<label data-i18n="selectFile">Select Document File</label>
+<input type="file" id="docFile" accept=".pdf,.jpg,.jpeg,.png">
+<button onclick="uploadDocument()" data-i18n="uploadBtn">Upload Document</button>
+</div></section>
+<section id="applications" class="page hidden"><div class="card"><h2>Government Certificate Application</h2>
+<div id="applicationFormWrap"><h3>Apply for Certificate / Government Service</h3>
+<label>Applicant Name</label><input id="schemeApplicant" placeholder="Full name">
+<label>Service Requested</label><select id="schemeName" onchange="renderRequiredProofs()"><option value="">Select certificate / service</option><option>Caste Certificate</option><option>Income Certificate</option><option>Residence Certificate</option><option>Tribal Certificate</option><option>Pattadar / Land Record</option><option>Other Government Certificate</option></select>
+<div id="otherServiceWrap" class="hidden"><label>Specify Other Government Certificate</label><input id="otherServiceName" placeholder="Enter certificate name" oninput="renderRequiredProofs()"></div><div id="proofFields"></div>
+<label>District</label><select id="schemeDistrict"></select><label>Mandal</label><select id="schemeMandal"></select>
+<label>Village</label><input id="schemeVillage" placeholder="Village name"><label>PIN Code</label><input id="schemePin" maxlength="6" inputmode="numeric" placeholder="6 digits" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)">
+<button onclick="submitSchemeApplication()">Submit Application</button></div>
+<h3>My Applications / Officer Review</h3><div style="overflow-x:auto"><table><thead><tr><th>Applicant</th><th>Service</th><th>Location</th><th>Date</th><th>Status</th><th>Action / Generated Letter</th><th>Uploaded Proofs</th></tr></thead><tbody id="schemeTable"></tbody></table></div></div></section>
+<section id="documents" class="page hidden"><div class="card">
+<h2 data-i18n="docList">Documents List</h2>
+<input id="searchBox" oninput="renderDocuments()" placeholder="Search name, document, district, mandal or village" data-i18n-placeholder="searchPlaceholder">
+<div style="overflow-x:auto"><table><thead><tr><th data-i18n="thName">Name</th><th data-i18n="thDoc">Document</th><th data-i18n="thDist">District</th><th data-i18n="thMandal">Mandal</th><th data-i18n="thVillage">Village</th><th data-i18n="thDate">Upload Date</th><th data-i18n="thStatus">Status</th><th data-i18n="thFile">File</th></tr></thead><tbody id="documentTable"></tbody></table></div>
+</div></section>
+<section id="verify" class="page hidden"><div class="card">
+<h2 data-i18n="verifyTitle">Document Verification</h2><p class="small" data-i18n="verifyNote">Only Admin and Officer can verify documents.</p>
+<div style="overflow-x:auto"><table><thead><tr><th data-i18n="thName">Name</th><th data-i18n="thDoc">Document</th><th data-i18n="thStatus">Status</th><th data-i18n="action">Action</th></tr></thead><tbody id="verifyTable"></tbody></table></div>
+</div></section>
+<section id="reports" class="page hidden"><div class="card"><h2 data-i18n="navReports">Reports</h2>
+<div class="grid"><div class="stat"><span data-i18n="total">Total Documents</span><h2 id="reportTotal">0</h2></div><div class="stat"><span data-i18n="approved">Approved</span><h2 id="reportApproved">0</h2></div><div class="stat"><span data-i18n="pending">Pending</span><h2 id="reportPending">0</h2></div><div class="stat"><span data-i18n="rejected">Rejected</span><h2 id="reportRejected">0</h2></div></div>
+<button onclick="exportCSV()" data-i18n="csvBtn">Download CSV Report</button></div></section>
+<section id="profile" class="page hidden"><div class="card"><h2 data-i18n="profileTitle">User Profile</h2>
+<div class="profile-wrap">
+<img id="profilePhoto" class="profile-photo" src="https://via.placeholder.com/150?text=No+Photo">
+<div><p><b data-i18n="fullName">Name:</b> <span id="profileName"></span></p><p><b data-i18n="email">Email:</b> <span id="profileEmail"></span></p><p><b data-i18n="role">Role:</b> <span id="profileRole"></span></p><p><b data-i18n="mobile">Mobile:</b> <span id="profileMobile"></span></p></div>
+</div></div></section>
+</div>
+<div class="footer">🌿 TDMS • Tribal Welfare Digital Services • Andhra Pradesh</div>
+</div></div>
+
+<script>
+let users=JSON.parse(localStorage.getItem("tdmsUsers")||"[]");
+let documents=JSON.parse(localStorage.getItem("tdmsDocuments")||"[]");
+let applications=JSON.parse(localStorage.getItem("tdmsApplications")||"[]");
+let currentUser=JSON.parse(sessionStorage.getItem("tdmsCurrentUser")||"null");
+let tempPhoto="";
+const ADMIN_LOGIN_ID="admin";
+const ADMIN_PASSWORD="Vanam@TDMS#26"; // Demo-only password; change before presenting
+const demoUsers=[
+ {name:"Administrator",email:"admin@tdms.demo",password:ADMIN_PASSWORD,role:"Admin",mobile:"9876543210",photo:""},
+ {name:"Demo Officer",email:"officer@tdms.demo",employeeId:"OFF2026001",password:"Officer123!",role:"Officer",mobile:"9876543210",photo:""},
+ {name:"Demo Citizen",email:"citizen@tdms.demo",password:"Citizen123!",role:"Citizen",mobile:"9876543210",photo:""}
+];
+const AP_DATA={
+ "Alluri Sitharama Raju":["Paderu","Araku Valley","Chintapalli","Anakapalli"],
+ "Anakapalli":["Anakapalli","Narsipatnam","Chodavaram","Elamanchili"],
+ "Anantapur":["Anantapur","Guntakal","Tadipatri","Dharmavaram"],
+ "Annamayya":["Rayachoti","Madanapalle","Rajampet","Pileru"],
+ "Bapatla":["Bapatla","Chirala","Addanki","Parchur"],
+ "Chittoor":["Chittoor","Punganur","Palamaner","Kuppam"],
+ "East Godavari":["Rajahmundry","Kakinada","Amalapuram","Mandapeta"],
+ "Eluru":["Eluru","Bhimavaram","Nuzvid","Jangareddygudem"],
+ "Guntur":["Guntur","Tenali","Mangalagiri","Sattenapalli"],
+ "Kakinada":["Kakinada","Peddapuram","Pithapuram","Tuni"],
+ "Kona Seema":["Amalapuram","Razole","Kothapeta","Mummidivaram"],
+ "Krishna":["Machilipatnam","Vijayawada","Gudivada","Nuzvid"],
+ "Kurnool":["Kurnool","Adoni","Nandyal","Yemmiganur"],
+ "Manyam":["Parvathipuram","Salur","Bobbili","Palakonda"],
+ "Nandyal":["Nandyal","Allagadda","Banaganapalle","Dhone"],
+ "Nellore":["Nellore","Kavali","Gudur","Naidupet"],
+ "NTR":["Vijayawada","Mylavaram","Tiruvuru","Nandigama"],
+ "Palnadu":["Narasaraopet","Gurazala","Piduguralla","Macherla"],
+ "Prakasam":["Ongole","Markapur","Chirala","Kanigiri"],
+ "Sri Potti Sriramulu Nellore":["Nellore","Kavali","Atmakur","Udayagiri"],
+ "Srikakulam":["Srikakulam","Tekkali","Palasa","Amadalavalasa"],
+ "Tirupati":["Tirupati","Chandragiri","Srikalahasti","Puttur"],
+ "Visakhapatnam":["Visakhapatnam","Gajuwaka","Bheemunipatnam","Anandapuram"],
+ "Vizianagaram":["Vizianagaram","Bobbili","Cheepurupalli","Gajapathinagaram"],
+ "West Godavari":["Bhimavaram","Tadepalligudem","Tanuku","Eluru"],
+ "YSR Kadapa":["Kadapa","Proddatur","Jammalamadugu","Pulivendula"]
+};
+const NAME_RE=/^[A-Za-z ]+$/;
+const EMAIL_RE=/^[A-Za-z0-9._%+-]+@gmail\.com$/;
+const MOBILE_RE=/^[6-9][0-9]{9}$/;
+const DEMO_EMAIL_RE=/^[A-Za-z0-9._%+-]+@tdms\.demo$/;
+function isValidEmail(e){return EMAIL_RE.test(e)||DEMO_EMAIL_RE.test(e)}
+function saveData(){
+ try{
+  localStorage.setItem("tdmsUsers",JSON.stringify(users));
+  localStorage.setItem("tdmsDocuments",JSON.stringify(documents));
+  localStorage.setItem("tdmsApplications",JSON.stringify(applications));
+  return true;
+ }catch(error){
+  alert("Browser storage is full or unavailable. This demo stores files only in this browser. Try a smaller file.");
+  return false;
+ }
+ }
+function showLogin(){authPage.classList.remove("hidden");loginContent.classList.remove("hidden");registerPage.classList.add("hidden");forgotPage.classList.add("hidden");appPage.classList.add("hidden");}
+function showRegister(){authPage.classList.add("hidden");forgotPage.classList.add("hidden");registerPage.classList.remove("hidden");}
+let resetTarget=null;
+function showForgotPassword(){authPage.classList.add("hidden");registerPage.classList.add("hidden");forgotPage.classList.remove("hidden");resetPasswordWrap.classList.add("hidden");resetErr.innerText="";resetPassErr.innerText="";resetTarget=null;}
+function verifyResetDetails(){
+ const id=resetLoginId.value.trim().toLowerCase(),mob=resetMobile.value.trim();resetErr.innerText="";resetTarget=null;
+ if(!id||!/^\d{10}$/.test(mob)){resetErr.innerText="Enter your login ID and a valid 10-digit mobile number.";return;}
+ resetTarget=[...demoUsers,...users].find(u=>u.role!=="Admin"&&((u.email&&u.email.toLowerCase()===id)||(u.employeeId&&u.employeeId.toLowerCase()===id))&&u.mobile===mob);
+ if(!resetTarget){resetErr.innerText="Details did not match. Please check your registered details.";return;}
+ resetPasswordWrap.classList.remove("hidden");resetErr.innerText="Details verified. Set a new password.";resetErr.style.color="#15803d";
+}
+function saveResetPassword(){
+ const pw=newResetPassword.value,cp=confirmResetPassword.value;resetPassErr.innerText="";
+ if(!resetTarget){resetPassErr.innerText="Verify your details first.";return;}
+ if(pw.length<8||pw.length>32||!/[A-Za-z]/.test(pw)||!/[0-9]/.test(pw)){resetPassErr.innerText="Use 8-32 characters with at least one letter and one number.";return;}
+ if(pw!==cp){resetPassErr.innerText="Passwords do not match.";return;}
+ resetTarget.password=pw;if(resetTarget!==demoUsers.find(u=>u.role==="Admin")&&!saveData()){resetPassErr.innerText="Could not save the password.";return;}
+ if(demoUsers.includes(resetTarget)){alert("Demo account password updated in this browser session only.");}else{alert("Password reset successful. Please login with your new password.");}
+ resetLoginId.value="";resetMobile.value="";newResetPassword.value="";confirmResetPassword.value="";showLogin();
+}
+function previewPhoto(e){
+ const f=e.target.files[0];if(!f)return;
+ regPhotoErr.innerText="";
+ if(!f.type.startsWith("image/")){regPhotoErr.innerText="Please choose an image file.";e.target.value="";return;}
+ if(f.size>2*1024*1024){regPhotoErr.innerText="Profile photo must be 2 MB or smaller.";e.target.value="";return;}
+ const r=new FileReader();r.onload=()=>{tempPhoto=r.result;photoPreview.src=r.result;photoPreview.style.display="block";};r.readAsDataURL(f);
+ }
+function login(){
+ const loginId=loginEmail.value.trim(), password=loginPassword.value;
+ loginEmailErr.innerText="";loginPassErr.innerText="";message.innerText="";
+ if(!loginId){loginEmailErr.innerText="Enter your Email, Employee ID or Admin ID.";return;}
+ if(password.length<8 || password.length>32){loginPassErr.innerText="Password must contain 8 to 32 characters!";return;}
+ let user=null;
+ if(loginId.toLowerCase()===ADMIN_LOGIN_ID || loginId.toLowerCase()==="admin@tdms.demo"){
+   if(password!==ADMIN_PASSWORD){loginPassErr.innerText="Incorrect Admin Password!";return;}
+   user=demoUsers.find(u=>u.role==="Admin");
+ }else{
+   user=[...demoUsers,...users].find(u=>
+     (u.role==="Officer" && u.employeeId && u.employeeId.toLowerCase()===loginId.toLowerCase()) ||
+     (u.role==="Citizen" && u.email.toLowerCase()===loginId.toLowerCase())
+   );
+   if(!user){message.innerText="Account not found. Check your login ID.";message.style.color="#dc2626";return;}
+   if(user.password!==password){loginPassErr.innerText="Invalid Password!";return;}
+ }
+ currentUser=user;sessionStorage.setItem("tdmsCurrentUser",JSON.stringify(currentUser));openApp();
+}
+function toggleEmployeeId(){
+ const isOfficer=regRole.value==="Officer";
+ employeeIdWrap.classList.toggle("hidden",!isOfficer);
+ if(!isOfficer){regEmployeeId.value="";regEmployeeIdErr.innerText="";}
+}
+function registerUser(){
+ const name=regName.value.trim(),email=regEmail.value.trim().toLowerCase(),mobile=regMobile.value.trim(),password=regPassword.value,role=regRole.value,employeeId=regEmployeeId.value.trim();
+ regNameErr.innerText="";regEmailErr.innerText="";regMobileErr.innerText="";regPassErr.innerText="";regPhotoErr.innerText="";regEmployeeIdErr.innerText="";
+ let ok=true;
+ if(!name||!NAME_RE.test(name)||name.trim().length<3){regNameErr.innerText="Enter valid name - Alphabets & Space only!";ok=false;}
+ if(!EMAIL_RE.test(email)){regEmailErr.innerText="Invalid Email! Must be name@gmail.com";ok=false;}
+ if(role==="Admin"){regPassErr.innerText="Admin account is created by the system administrator only.";ok=false;}
+ if(role==="Officer" && !/^[A-Za-z0-9-]{4,20}$/.test(employeeId)){regEmployeeIdErr.innerText="Enter a valid assigned Employee ID (4-20 letters/numbers).";ok=false;}
+ if(role==="Officer" && [...demoUsers,...users].some(u=>u.employeeId && u.employeeId.toLowerCase()===employeeId.toLowerCase())){regEmployeeIdErr.innerText="Employee ID already registered.";ok=false;}
+ if(!MOBILE_RE.test(mobile)){regMobileErr.innerText="Invalid Mobile! Must be 10 digits starting with 6/7/8/9";ok=false;}
+ if(password.length<8 || password.length>32 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password)){regPassErr.innerText="Use 8-32 characters with at least one letter and one number.";ok=false;}
+ if(!tempPhoto){regPhotoErr.innerText="Please select a profile photo.";ok=false;}
+ if(!ok)return;
+ if([...demoUsers,...users].some(u=>u.email.toLowerCase()===email)){regEmailErr.innerText="Email already registered";return;}
+ users.push({name,email,mobile,password,role,employeeId:role==="Officer"?employeeId:"",photo:tempPhoto});if(!saveData()){users.pop();return;}alert("Registration Successful! Please Login.");tempPhoto="";photoPreview.style.display="none";showLogin();
+}
+function openApp(){
+ authPage.classList.add("hidden");registerPage.classList.add("hidden");appPage.classList.remove("hidden");
+ userInfo.innerText=currentUser.name+" | "+currentUser.role;
+ profileName.innerText=currentUser.name;profileEmail.innerText=currentUser.email;profileRole.innerText=currentUser.role;profileMobile.innerText=currentUser.mobile||"Not provided";
+ profilePhoto.src=currentUser.photo||"https://via.placeholder.com/150?text=No+Photo";
+ verifyNav.classList.toggle("hidden",!(currentUser.role==="Admin"||currentUser.role==="Officer"));
+ initDistricts();initSchemeDistricts();document.getElementById("schemeDistrict").onchange=loadSchemeMandals;updateDashboard();showSection("dashboard");
+}
+function logout(){currentUser=null;sessionStorage.removeItem("tdmsCurrentUser");showLogin();}
+function showSection(id){if(id==="verify"&&currentUser.role==="Citizen"){alert("Only Admin and Officer can access verification");return;}document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");if(id==="documents")renderDocuments();if(id==="applications")renderApplications();if(id==="verify")renderVerification();if(id==="reports")updateDashboard();}
+function initDistricts(){district.innerHTML=Object.keys(AP_DATA).map(d=>`<option>${d}</option>`).join("");loadMandals();}
+function loadMandals(){const d=district.value;mandal.innerHTML=(AP_DATA[d]||[]).map(m=>`<option>${m}</option>`).join("");}
+function uploadDocument(){
+ const name=applicantName.value.trim(),type=docType.value,dist=district.value,man=mandal.value,vill=village.value.trim(),pin=pincode.value.trim(),file=docFile.files[0];
+ appNameErr.innerText="";villageErr.innerText="";pincodeErr.innerText="";
+ if(!NAME_RE.test(name)){appNameErr.innerText="Only Alphabets allowed!";return;}
+ if(name.toLowerCase()!==currentUser.name.toLowerCase()){appNameErr.innerText="Name must match your Registered Name: "+currentUser.name;return;}
+ if(!vill||!NAME_RE.test(vill)||vill.length<3){villageErr.innerText="Enter valid Village - Alphabets only!";return;}
+ if(!/^[0-9]{6}$/.test(pin)){pincodeErr.innerText="PIN Code must contain exactly 6 digits.";return;}
+ if(!file){alert("Please fill all fields and select document");return;}
+ const allowedTypes=["application/pdf","image/jpeg","image/png"];
+ if(!allowedTypes.includes(file.type) || !/\.(pdf|jpe?g|png)$/i.test(file.name)){alert("Only PDF, JPG, JPEG and PNG files are allowed.");return;}
+ if(file.size>5*1024*1024){alert("File size must be 5 MB or smaller.");return;}
+ const reader=new FileReader();reader.onload=()=>{documents.push({id:Date.now(),name,type,district:dist,mandal:man,village:vill,pincode:pin,fileName:file.name,fileData:reader.result,uploadedBy:currentUser.email,status:"Pending",date:new Date().toLocaleDateString()});if(!saveData()){documents.pop();return;}alert("Document uploaded successfully");applicantName.value="";village.value="";pincode.value="";docFile.value="";updateDashboard();};reader.readAsDataURL(file);
+}
+
+const SERVICE_PROOFS={
+ "Caste Certificate":["Aadhaar Card","Ration Card","Family Caste Certificate (if available)","SSC / School Study Certificates","Applicant Photograph"],
+ "Income Certificate":["Aadhaar Card","Ration Card / EPIC","Applicant Photograph","Income Proof (pay slip / income declaration / relevant record)"],
+ "Residence Certificate":["Aadhaar Card","Ration Card / EPIC","Residence Proof (utility bill / house record, if available)","Applicant Photograph"],
+ "Tribal Certificate":["Aadhaar Card","Parent / Family Tribal Certificate (if available)","School / Study Records","Applicant Photograph","Family / residence supporting record (if available)"],
+ "Pattadar / Land Record":["Aadhaar Card","Existing Pattadar Passbook / Land Record (if available)","Land / Survey Details or supporting record","Applicant Photograph"],
+ "Other Government Certificate":["Aadhaar Card","Relevant supporting document for the requested certificate","Applicant Photograph"]
+};
+function renderRequiredProofs(){
+ const service=schemeName.value,wrap=document.getElementById("proofFields"),other=document.getElementById("otherServiceWrap");
+ other.classList.toggle("hidden",service!=="Other Government Certificate");wrap.innerHTML="";if(!service)return;
+ let selectedProofs=SERVICE_PROOFS[service]||[];
+ if(service==="Other Government Certificate"){
+  const typed=(document.getElementById("otherServiceName").value||"").trim().toLowerCase();
+  if(typed.includes("birth")&&typed.includes("certificate")) selectedProofs=SERVICE_PROOFS["Birth Certificate"];
+  else selectedProofs=SERVICE_PROOFS["Other Government Certificate"];
+ }
+ const te=language.value==="te",proofTe={"Aadhaar Card":"ఆధార్ కార్డు","Ration Card":"రేషన్ కార్డు","Family Caste Certificate (if available)":"కుటుంబ కుల ధృవీకరణ పత్రం (ఉంటే)","SSC / School Study Certificates":"SSC / పాఠశాల చదువు ధృవీకరణ పత్రాలు","Applicant Photograph":"దరఖాస్తుదారుడి ఫోటో","EPIC":"ఓటరు గుర్తింపు కార్డు","Ration Card / EPIC":"రేషన్ కార్డు / ఓటరు గుర్తింపు కార్డు","Residence Proof (utility bill / house record, if available)":"నివాస రుజువు (కరెంట్ బిల్లు / ఇంటి రికార్డు, ఉంటే)","Income Proof (pay slip / income declaration / relevant record)":"ఆదాయ రుజువు (జీతపు స్లిప్ / ఆదాయ ప్రకటన / సంబంధిత రికార్డు)","Parent / Family Tribal Certificate (if available)":"తల్లిదండ్రులు / కుటుంబ గిరిజన ధృవీకరణ పత్రం (ఉంటే)","School / Study Records":"పాఠశాల / చదువు రికార్డులు","Family / residence supporting record (if available)":"కుటుంబ / నివాస సంబంధిత రికార్డు (ఉంటే)","Existing Pattadar Passbook / Land Record (if available)":"పట్టాదారు పాస్‌బుక్ / భూమి రికార్డు (ఉంటే)","Land / Survey Details or supporting record":"భూమి / సర్వే వివరాలు లేదా సంబంధిత రికార్డు","Relevant supporting document for the requested certificate":"కావలసిన ధృవీకరణ పత్రానికి సంబంధించిన రుజువు","Hospital Birth Record / Birth Discharge Summary (if available)":"ఆసుపత్రి జనన రికార్డు / డిశ్చార్జ్ సారాంశం (ఉంటే)","Parents’ Aadhaar Card or other ID proof":"తల్లిదండ్రుల ఆధార్ లేదా ఇతర గుర్తింపు రుజువు","Parents’ address proof (Ration Card / utility bill / relevant record)":"తల్లిదండ్రుల చిరునామా రుజువు (రేషన్ కార్డు / బిల్లు / సంబంధిత రికార్డు)","Parent / Guardian application or declaration":"తల్లిదండ్రులు / సంరక్షకుల దరఖాస్తు లేదా ప్రకటన","Applicant / child details and date of birth supporting record (if available)":"దరఖాస్తుదారు / పిల్లల వివరాలు, జనన తేదీ రికార్డు (ఉంటే)"};
+ wrap.innerHTML=(te?'<h3>అవసరమైన సహాయక పత్రాలు</h3><p class="small">ప్రతి పత్రానికి విడిగా ఫైల్ అప్‌లోడ్ చేయండి. అవసరాలు స్థానిక అధికారిని బట్టి మారవచ్చు.</p>':'<h3>Required Supporting Documents</h3><p class="small">Upload a separate file for each document. Requirements are illustrative and may vary by local authority.</p>')+selectedProofs.map(proof=>`<label>${te?(proofTe[proof]||proof):proof}</label><input type="file" class="proofFile" data-proof="${proof}" accept=".pdf,.jpg,.jpeg,.png">`).join("");
+ if(typeof translateWholeUI==="function")translateWholeUI();
+}
+function translateSchemeUI(){
+ const te=language.value==="te",sec=document.getElementById("applications");if(!sec)return;
+ const labels=sec.querySelectorAll('#applicationFormWrap label');const en=["Applicant Name","Service Requested","Specify Other Government Certificate","District","Mandal","Village","PIN Code"],tel=["దరఖాస్తుదారుడి పేరు","కావలసిన సేవ","ఇతర ధృవీకరణ పత్రం పేరు","జిల్లా","మండలం","గ్రామం","పిన్ కోడ్"];
+ labels.forEach((l,i)=>l.textContent=te?tel[i]:en[i]);
+ const headings=sec.querySelectorAll('h2,h3');headings.forEach((h,i)=>{const values=te?["ప్రభుత్వ ధృవీకరణ పత్రం దరఖాస్తు","ధృవీకరణ పత్రం / ప్రభుత్వ సేవ కోసం దరఖాస్తు","నా దరఖాస్తులు / అధికారి పరిశీలన"]:["Government Certificate Application","Apply for Certificate / Government Service","My Applications / Officer Review"];h.textContent=values[i]||h.textContent;});
+ const sel=document.getElementById('schemeName'),opts=sel.options,eng=["Select certificate / service","Caste Certificate","Income Certificate","Residence Certificate","Tribal Certificate","Pattadar / Land Record","Other Government Certificate"],telOpts=["ధృవీకరణ పత్రం / సేవ ఎంచుకోండి","కుల ధృవీకరణ పత్రం","ఆదాయ ధృవీకరణ పత్రం","నివాస ధృవీకరణ పత్రం","గిరిజన ధృవీకరణ పత్రం","పట్టాదారు / భూమి రికార్డు","ఇతర ప్రభుత్వ ధృవీకరణ పత్రం"];
+ for(let i=0;i<opts.length;i++)opts[i].text=te?telOpts[i]:eng[i];
+ document.getElementById('schemeApplicant').placeholder=te?"పూర్తి పేరు":"Full name";document.getElementById('otherServiceName').placeholder=te?"ధృవీకరణ పత్రం పేరు నమోదు చేయండి":"Enter certificate name";document.getElementById('schemeVillage').placeholder=te?"గ్రామం పేరు":"Village name";document.getElementById('schemePin').placeholder=te?"6 అంకెలు":"6 digits";
+ const btn=document.querySelector('#applicationFormWrap button');if(btn)btn.textContent=te?"దరఖాస్తు సమర్పించండి":"Submit Application";
+ const th=sec.querySelectorAll('thead th'),thEn=["Applicant","Service","Location","Date","Status","Action / Generated Letter","Uploaded Proofs"],thTe=["దరఖాస్తుదారు","సేవ","ప్రాంతం","తేదీ","స్థితి","చర్య / రూపొందించిన లేఖ","అప్‌లోడ్ చేసిన రుజువులు"];th.forEach((x,i)=>x.textContent=te?thTe[i]:thEn[i]);
+}
+
+function submitSchemeApplication(){
+ if(!currentUser||currentUser.role!=="Citizen"){alert("Please login as Citizen to submit an application.");return;}
+ const name=schemeApplicant.value.trim(),scheme=schemeName.value,dist=schemeDistrict.value,man=schemeMandal.value,vill=schemeVillage.value.trim(),pin=schemePin.value.trim();
+ if(!name||name.toLowerCase()!==currentUser.name.toLowerCase()){alert("Applicant name must match your registered name.");return;}
+ if(!scheme||!vill||!/^[A-Za-z ]{3,}$/.test(vill)||!/^\d{6}$/.test(pin)){alert("Please complete service and location fields and enter a valid 6-digit PIN.");return;}
+ const inputs=[...document.querySelectorAll(".proofFile")];if(!inputs.length||inputs.some(i=>!i.files[0])){alert("Please upload every listed required document.");return;}
+ const files=inputs.map(i=>({proof:i.dataset.proof,file:i.files[0]}));if(files.some(x=>x.file.size>5*1024*1024||! /\.(pdf|jpe?g|png)$/i.test(x.file.name))){alert("Each file must be PDF, JPG, JPEG or PNG and 5 MB or less.");return;}
+ Promise.all(files.map(x=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve({proof:x.proof,fileName:x.file.name,fileData:r.result});r.onerror=reject;r.readAsDataURL(x.file);}))).then(proofs=>{applications.push({id:Date.now(),name,scheme:scheme==="Other Government Certificate"?(otherServiceName.value.trim()||scheme):scheme,district:dist,mandal:man,village:vill,pincode:pin,proofs,submittedBy:currentUser.email,status:"Pending",date:new Date().toLocaleDateString()});if(saveData()){alert("Application submitted to officer for verification.");schemeApplicant.value="";schemeVillage.value="";schemePin.value="";schemeName.value="";otherServiceName.value="";renderRequiredProofs();renderApplications();}}).catch(()=>alert("Could not read uploaded files. Please try again."));
+}
+function renderApplications(){
+ const tb=document.getElementById("schemeTable");if(!tb)return;tb.innerHTML="";
+ const list=(currentUser.role==="Officer"||currentUser.role==="Admin")?applications:applications.filter(a=>a.submittedBy===currentUser.email);
+ list.forEach(a=>{const tr=document.createElement("tr");[a.name,a.scheme,[a.district,a.mandal,a.village].join(" / "),a.date,a.status].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td);});const td=document.createElement("td");
+ if((currentUser.role==="Officer"||currentUser.role==="Admin")&&a.status==="Pending"){const b=document.createElement("button");b.textContent="Approve & Generate Letter";b.onclick=()=>approveApplication(a.id);const r=document.createElement("button");r.textContent="Reject";r.className="danger";r.onclick=()=>rejectApplication(a.id);td.append(b,r);}
+ else if(a.status==="Approved"){const b=document.createElement("button");b.textContent="Download Generated Letter";b.onclick=()=>downloadApplicationLetter(a);td.appendChild(b);}
+ else td.textContent=a.status==="Pending"?"Awaiting officer review":"Rejected";tr.appendChild(td);const proofCell=document.createElement("td");if(a.proofs&&a.proofs.length){a.proofs.forEach(f=>{const link=document.createElement("a");link.href=f.fileData;link.download=f.fileName;link.textContent=f.proof+" — "+f.fileName;link.style.display="block";proofCell.appendChild(link);});}else proofCell.textContent="-";tr.appendChild(proofCell);tb.appendChild(tr);});
+ if(!list.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=7;td.textContent="No applications found.";tr.appendChild(td);tb.appendChild(tr);}
+ if(typeof translateWholeUI==="function")translateWholeUI();
+}
+function approveApplication(id){if(!currentUser||! ["Officer","Admin"].includes(currentUser.role)){alert("Officer/Admin access only");return;}const a=applications.find(x=>x.id===id);if(a){a.status="Approved";a.verifiedBy=currentUser.email;a.verifiedDate=new Date().toLocaleDateString();saveData();renderApplications();alert("Application approved. Generated letter is available to the citizen.");}}
+function rejectApplication(id){if(!currentUser||! ["Officer","Admin"].includes(currentUser.role))return;const a=applications.find(x=>x.id===id);if(a){a.status="Rejected";a.verifiedBy=currentUser.email;saveData();renderApplications();}}
+function downloadApplicationLetter(a){if(a.status!=="Approved")return;const html=`<!doctype html><html><head><meta charset="utf-8"><title>TDMS Application Verification Letter</title><style>body{font-family:Arial;margin:40px;color:#18352a}main{border:2px solid #166534;padding:30px}h1{text-align:center;color:#166534}p{line-height:1.7}</style></head><body><main><h1>TDMS - Application Verification Letter</h1><h2>Application Review Outcome</h2><p><b>Applicant:</b> ${escapeHTML(a.name)}</p><p><b>Scheme:</b> ${escapeHTML(a.scheme)}</p><p><b>Location:</b> ${escapeHTML(a.district)}, ${escapeHTML(a.mandal)}, ${escapeHTML(a.village)} - ${escapeHTML(a.pincode)}</p><p><b>Application ID:</b> TDMS-${a.id}</p><p><b>Status:</b> Approved for application processing in this demo</p><p><b>Reviewed by:</b> ${escapeHTML(a.verifiedBy||"Officer")}</p><p><b>Review date:</b> ${escapeHTML(a.verifiedDate||a.date)}</p><hr><p>This is a generated TDMS demo acknowledgement/verification letter, not an official government sanction or benefit approval.</p><p><b>TDMS • Tribal Welfare Digital Services</b></p></main></body></html>`;const blob=new Blob([html],{type:"text/html"});const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download=`TDMS_Application_Letter_${a.id}.html`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function initSchemeDistricts(){const sel=document.getElementById("schemeDistrict");if(!sel)return;sel.innerHTML=Object.keys(AP_DATA).map(d=>`<option>${d}</option>`).join("");loadSchemeMandals();renderRequiredProofs();}
+function loadSchemeMandals(){const d=document.getElementById("schemeDistrict").value;document.getElementById("schemeMandal").innerHTML=(AP_DATA[d]||[]).map(m=>`<option>${m}</option>`).join("");}
+
+function visibleDocuments(){if(currentUser.role==="Admin"||currentUser.role==="Officer")return documents;return documents.filter(d=>d.uploadedBy===currentUser.email);}
+function renderDocuments(){
+ const search=searchBox.value.trim().toLowerCase();documentTable.innerHTML="";
+ const matches=visibleDocuments().filter(d=>
+  [d.name,d.type,d.district,d.mandal,d.village,d.status].join(" ").toLowerCase().includes(search)
+ );
+ matches.forEach(d=>{
+  const tr=document.createElement("tr");
+  [d.name,d.type,d.district,d.mandal||"-",d.village||"-",d.date||"-"].forEach(value=>{
+   const td=document.createElement("td");td.textContent=value||"-";tr.appendChild(td);
+  });
+  const statusCell=document.createElement("td");
+  const status=document.createElement("span");status.className="badge "+(d.status||"Pending");
+  status.textContent=translateStatus(d.status||"Pending");statusCell.appendChild(status);tr.appendChild(statusCell);
+  const fileCell=document.createElement("td");const link=document.createElement("a");
+  link.href=d.fileData;link.download=d.fileName||"document";link.textContent=T[language.value].download;
+  fileCell.appendChild(link);tr.appendChild(fileCell);documentTable.appendChild(tr);
+ });
+ if(!matches.length){
+  const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=8;
+  td.textContent=T[language.value].noDocuments;tr.appendChild(td);documentTable.appendChild(tr);
+ }
+}
+function renderVerification(){
+ verifyTable.innerHTML="";
+ documents.forEach(d=>{
+  const tr=document.createElement("tr");
+  [d.name,d.type,translateStatus(d.status)].forEach(value=>{
+   const td=document.createElement("td");td.textContent=value||"-";tr.appendChild(td);
+  });
+  const actionCell=document.createElement("td");
+  if(d.status==="Pending"){
+   const approveBtn=document.createElement("button");approveBtn.textContent=T[language.value].approve;
+   approveBtn.onclick=()=>changeStatus(d.id,"Approved");
+   const rejectBtn=document.createElement("button");rejectBtn.textContent=T[language.value].reject;
+   rejectBtn.className="danger";rejectBtn.onclick=()=>changeStatus(d.id,"Rejected");
+   actionCell.append(approveBtn,rejectBtn);
+  }else actionCell.textContent=T[language.value].completed;
+  tr.appendChild(actionCell);verifyTable.appendChild(tr);
+ });
+}
+function changeStatus(id,status){if(!currentUser||!["Admin","Officer"].includes(currentUser.role)){alert(T[language.value].permissionDenied);return;}const d=documents.find(x=>x.id===id);if(d){d.status=status;d.verifiedBy=currentUser.email;saveData();renderVerification();updateDashboard();}}
+function updateDashboard(){const list=visibleDocuments();const total=list.length,approved=list.filter(d=>d.status==="Approved").length,pending=list.filter(d=>d.status==="Pending").length,rejected=list.filter(d=>d.status==="Rejected").length;totalCount.innerText=total;approvedCount.innerText=approved;pendingCount.innerText=pending;rejectedCount.innerText=rejected;reportTotal.innerText=total;reportApproved.innerText=approved;reportPending.innerText=pending;reportRejected.innerText=rejected;}
+function exportCSV(){const list=visibleDocuments();const rows=[["Name","Document Type","District","Mandal","Village","Status","Date"]];list.forEach(d=>rows.push([d.name,d.type,d.district,d.mandal,d.village,d.status,d.date]));const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");const blob=new Blob([csv],{type:"text/csv"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="TDMS_Report.csv";a.click();URL.revokeObjectURL(url);}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const T={
+en:{
+ backToCover:"← Back",close:"Close",coverImageHint:"Background image: place your image in this folder and name it tdms-cover.jpg",loginHint:"Citizen: Email | Officer: assigned Employee ID | Admin: admin",
+ subtitle:"Tribal Welfare Digital Services",loginLogoText:"TDMS",login:"Sign In",email:"Email",password:"Password",pincode:"PIN Code",
+ passHint:"Password must contain 8 to 32 characters",loginBtn:"Sign In",registerBtn:"Sign Up",
+ regTitle:"User Registration",fullName:"Full Name",mobile:"Mobile Number",role:"Role",
+ citizenRoleHint:"New registrations are created as Citizen accounts. Officer access is assigned by an administrator.",
+ capture:"Capture Image / Live Photo",photoHint:"Take live photo or choose from gallery. This photo will show in Profile.",
+ createAcc:"Create Account",backLogin:"Back to Login",navDash:"Dashboard",navUpload:"Upload Documents",
+ navDocs:"Documents",navScheme:"Scheme Applications",navVerify:"Verification",navReports:"Reports",navProfile:"Profile",logout:"Logout",
+ welcome:"Welcome to Dashboard",total:"Total Documents",pending:"Pending",approved:"Approved",rejected:"Rejected",
+ uploadTitle:"Upload Tribal Documents",applicant:"Applicant Name",appHint:"Must match your registered name",
+ docType:"Document Type",district:"District",mandal:"Mandal",village:"Village",selectFile:"Select Document File",
+ uploadBtn:"Upload Document",docList:"Documents List",thName:"Name",thDoc:"Document",thDist:"District",
+ thMandal:"Mandal",thVillage:"Village",thDate:"Upload Date",thStatus:"Status",thFile:"File",
+ verifyTitle:"Document Verification",verifyNote:"Only Admin and Officer can verify documents.",
+ csvBtn:"Download CSV Report",profileTitle:"User Profile",emailPlaceholder:"example@gmail.com",
+ passwordPlaceholder:"At least 8 characters",namePlaceholder:"Enter full name - Alphabets only",
+ mobilePlaceholder:"10 digit - 6/7/8/9",applicantPlaceholder:"Same as Registered Name",
+ villagePlaceholder:"Enter village - Alphabets only",
+ searchPlaceholder:"Search name, document, district, mandal or village",
+ download:"Download",noDocuments:"No documents found.",permissionDenied:"Permission denied.",
+ action:"Action",approve:"Approve",reject:"Reject",completed:"Completed"
+},
+te:{backToCover:"← వెనక్కి",close:"మూసివేయండి",coverImageHint:"గిరిజన పత్రాలను క్రమబద్ధీకరించడానికి, ధృవీకరణ పత్రాలను నిర్వహించడానికి మరియు సంక్షేమ సేవలను సులభంగా పొందడానికి రూపొందించిన డిజిటల్ వేదిక.",loginHint:"Citizen: ఈమెయిల్ | Officer: కేటాయించిన Employee ID | Admin: admin",coverKicker:"గిరిజన సంక్షేమ డిజిటల్ సేవలు",loginIdLabel:"లాగిన్ ఐడి (ఈమెయిల్ / ఉద్యోగి ఐడి / అడ్మిన్)",loginIdPlaceholder:"ఈమెయిల్, ఉద్యోగి ఐడి లేదా అడ్మిన్",forgotBtn:"పాస్‌వర్డ్ మర్చిపోయారా?",coverTitle:"గిరిజన డాక్యుమెంట్ నిర్వహణ వ్యవస్థ",coverSub:"గిరిజన సంక్షేమ డిజిటల్ సేవలు • ఆంధ్రప్రదేశ్",coverNote:"గిరిజన సంక్షేమ పత్రాలు మరియు ప్రభుత్వ ధృవీకరణ పత్రాల దరఖాస్తుల నిర్వహణకు డిజిటల్ వేదిక.",coverStart:"లాగిన్",languageLabel:"భాష",
+ subtitle:"గిరిజన సంక్షేమ డిజిటల్ సేవలు",loginLogoText:"టిడిఎంఎస్",login:"సైన్ ఇన్",email:"ఈమెయిల్",password:"పాస్‌వర్డ్",pincode:"పిన్ కోడ్",
+ passHint:"పాస్‌వర్డ్ 8 నుంచి 32 అక్షరాల మధ్య ఉండాలి",loginBtn:"సైన్ ఇన్",registerBtn:"సైన్ అప్",
+ regTitle:"వినియోగదారు నమోదు",fullName:"పూర్తి పేరు",mobile:"మొబైల్ నంబర్",role:"పాత్ర",
+ citizenRoleHint:"కొత్తగా నమోదు చేసుకునేవారికి Citizen ఖాతా మాత్రమే ఇవ్వబడుతుంది. Officer అనుమతిని అడ్మిన్ ఇస్తారు.",
+ capture:"ఫోటో తీయండి / లైవ్ ఫోటో",photoHint:"లైవ్ ఫోటో తీయండి లేదా గ్యాలరీ నుండి ఎంచుకోండి. ఈ ఫోటో ప్రొఫైల్‌లో కనిపిస్తుంది.",
+ createAcc:"ఖాతా సృష్టించండి",backLogin:"లాగిన్‌కు తిరిగి వెళ్ళండి",navDash:"డాష్‌బోర్డ్",
+ navUpload:"పత్రాలు అప్‌లోడ్ చేయండి",navDocs:"పత్రాలు",navScheme:"సర్టిఫికెట్ దరఖాస్తులు",navVerify:"ధృవీకరణ",navReports:"నివేదికలు",
+ navProfile:"ప్రొఫైల్",logout:"లాగ్అవుట్",welcome:"డాష్‌బోర్డ్‌కు స్వాగతం",total:"మొత్తం పత్రాలు",
+ pending:"పెండింగ్",approved:"ఆమోదించబడ్డాయి",rejected:"తిరస్కరించబడ్డాయి",
+ uploadTitle:"గిరిజన పత్రాలు అప్‌లోడ్ చేయండి",applicant:"దరఖాస్తుదారు పేరు",
+ appHint:"మీరు నమోదు చేసిన పేరుతో సరిపోలాలి",docType:"పత్రం రకం",district:"జిల్లా",
+ mandal:"మండలం",village:"గ్రామం",selectFile:"పత్రం ఫైల్ ఎంచుకోండి",uploadBtn:"పత్రం అప్‌లోడ్ చేయండి",
+ docList:"పత్రాల జాబితా",thName:"పేరు",thDoc:"పత్రం",thDist:"జిల్లా",thMandal:"మండలం",
+ thVillage:"గ్రామం",thDate:"అప్‌లోడ్ తేదీ",thStatus:"స్థితి",thFile:"ఫైల్",
+ verifyTitle:"పత్ర ధృవీకరణ",verifyNote:"అడ్మిన్ మరియు అధికారి మాత్రమే పత్రాలను ధృవీకరించగలరు.",
+ csvBtn:"CSV నివేదిక డౌన్‌లోడ్ చేయండి",profileTitle:"వినియోగదారు ప్రొఫైల్",
+ emailPlaceholder:"example@gmail.com",passwordPlaceholder:"కనీసం 8 అక్షరాలు",
+ namePlaceholder:"పూర్తి పేరు నమోదు చేయండి - అక్షరాలు మాత్రమే",mobilePlaceholder:"10 అంకెల నంబర్ - 6/7/8/9తో ప్రారంభం",
+ applicantPlaceholder:"నమోదు చేసిన పేరుతో సమానంగా ఉండాలి",villagePlaceholder:"గ్రామం పేరు నమోదు చేయండి",
+ searchPlaceholder:"పేరు, పత్రం, జిల్లా, మండలం లేదా గ్రామం ద్వారా వెతకండి",
+ download:"డౌన్‌లోడ్",noDocuments:"పత్రాలు ఏవీ కనబడలేదు.",permissionDenied:"అనుమతి లేదు.",
+ action:"చర్య",approve:"ఆమోదించు",reject:"తిరస్కరించు",completed:"పూర్తయింది"
+}
+};
+function translateStatus(status){
+ const keys={Pending:"pending",Approved:"approved",Rejected:"rejected"};
+ return keys[status]?T[language.value][keys[status]]:status;
+}
+
+// FULL-PAGE TRANSLATION PATCH: translate visible text nodes and common UI attributes
+const FULL_TRANSLATIONS={
+"Government Certificate Application":"ప్రభుత్వ ధృవీకరణ పత్రం దరఖాస్తు","Apply for Certificate / Government Service":"ధృవీకరణ పత్రం / ప్రభుత్వ సేవ కోసం దరఖాస్తు","Applicant Name":"దరఖాస్తుదారు పేరు","Service Requested":"కావలసిన సేవ","Select certificate / service":"ధృవీకరణ పత్రం / సేవ ఎంచుకోండి","Caste Certificate":"కుల ధృవీకరణ పత్రం","Income Certificate":"ఆదాయ ధృవీకరణ పత్రం","Residence Certificate":"నివాస ధృవీకరణ పత్రం","Tribal Certificate":"గిరిజన ధృవీకరణ పత్రం","Pattadar / Land Record":"పట్టాదారు / భూమి రికార్డు","Other Government Certificate":"ఇతర ప్రభుత్వ ధృవీకరణ పత్రం","Specify Other Government Certificate":"ఇతర ప్రభుత్వ ధృవీకరణ పత్రాన్ని పేర్కొనండి","Enter certificate name":"ధృవీకరణ పత్రం పేరు నమోదు చేయండి","District":"జిల్లా","Mandal":"మండలం","Village":"గ్రామం","PIN Code":"పిన్ కోడ్","6 digits":"6 అంకెలు","Submit Application":"దరఖాస్తు సమర్పించండి","My Applications / Officer Review":"నా దరఖాస్తులు / అధికారి పరిశీలన","Applicant":"దరఖాస్తుదారు","Service":"సేవ","Location":"ప్రాంతం","Date":"తేదీ","Status":"స్థితి","Action / Generated Letter":"చర్య / రూపొందించిన లేఖ","Uploaded Proofs":"అప్‌లోడ్ చేసిన ఆధారాలు","Approve & Generate Letter":"ఆమోదించి లేఖ రూపొందించండి","Reject":"తిరస్కరించండి","Download Generated Letter":"రూపొందించిన లేఖ డౌన్‌లోడ్ చేయండి","Awaiting officer review":"అధికారి పరిశీలన కోసం వేచి ఉంది","No applications found":"దరఖాస్తులు కనబడలేదు","No documents found":"పత్రాలు కనబడలేదు","Documents List":"పత్రాల జాబితా","Search name, document, district, mandal or village":"పేరు, పత్రం, జిల్లా, మండలం లేదా గ్రామం వెతకండి","Upload Date":"అప్‌లోడ్ తేదీ","File":"ఫైల్","Document":"పత్రం","Document Type":"పత్రం రకం","Select Document File":"పత్రం ఫైల్ ఎంచుకోండి","Upload Document":"పత్రం అప్‌లోడ్ చేయండి","Upload Tribal Documents":"గిరిజన పత్రాలు అప్‌లోడ్ చేయండి","Same as Registered Name":"నమోదు చేసిన పేరుతో సమానంగా ఉండాలి","Must match your registered name":"నమోదు చేసిన పేరుతో సరిపోవాలి","Enter village - Alphabets only":"గ్రామం పేరు నమోదు చేయండి","Enter 6-digit PIN Code":"6 అంకెల పిన్ కోడ్ నమోదు చేయండి","Welcome to Dashboard":"డాష్‌బోర్డ్‌కు స్వాగతం","Total Documents":"మొత్తం పత్రాలు","Pending":"పెండింగ్","Approved":"ఆమోదించబడింది","Rejected":"తిరస్కరించబడింది","Dashboard":"డాష్‌బోర్డ్","Upload Documents":"పత్రాలు అప్‌లోడ్ చేయండి","Scheme Applications":"సర్టిఫికెట్ దరఖాస్తులు","Verification":"ధృవీకరణ","Reports":"నివేదికలు","Profile":"ప్రొఫైల్","Logout":"లాగ్అవుట్","User Profile":"వినియోగదారు ప్రొఫైల్","Name:":"పేరు:","Email:":"ఈమెయిల్:","Role:":"పాత్ర:","Mobile:":"మొబైల్:","Only Admin and Officer can verify documents.":"అడ్మిన్ మరియు అధికారి మాత్రమే పత్రాలను ధృవీకరించగలరు.","Download CSV Report":"CSV నివేదిక డౌన్‌లోడ్ చేయండి","Login ID (Email / Employee ID / Admin)":"లాగిన్ ఐడి (ఈమెయిల్ / ఉద్యోగి ఐడి / అడ్మిన్)","Email, Employee ID or admin":"ఈమెయిల్, ఉద్యోగి ఐడి లేదా అడ్మిన్","Password must contain 8 to 32 characters":"పాస్‌వర్డ్ 8 నుంచి 32 అక్షరాల మధ్య ఉండాలి","Create Your Account - Join TDMS":"మీ ఖాతాను సృష్టించండి - TDMSలో చేరండి","User Registration":"వినియోగదారు నమోదు","Full Name":"పూర్తి పేరు","Enter full name - Alphabets only":"పూర్తి పేరు నమోదు చేయండి - అక్షరాలు మాత్రమే","Mobile Number":"మొబైల్ నంబర్","10 digit - 6/7/8/9":"10 అంకెలు - 6/7/8/9తో ప్రారంభం","Password":"పాస్‌వర్డ్","At least 8 characters":"కనీసం 8 అక్షరాలు","Role":"పాత్ర","Citizen":"పౌరుడు","Admin":"అడ్మిన్","Officer":"అధికారి","Employee ID":"ఉద్యోగి ఐడి","Enter your assigned Employee ID":"మీకు కేటాయించిన ఉద్యోగి ఐడి నమోదు చేయండి","Capture Image / Live Photo":"ఫోటో / లైవ్ ఫోటో తీసుకోండి","Take live photo or choose from gallery. This photo will show in Profile.":"లైవ్ ఫోటో తీయండి లేదా గ్యాలరీ నుంచి ఎంచుకోండి. ఈ ఫోటో ప్రొఫైల్‌లో కనిపిస్తుంది.","Create Account":"ఖాతా సృష్టించండి","Back to Login":"లాగిన్‌కు తిరిగి వెళ్ళండి","Login":"లాగిన్","Register":"నమోదు","Forgot Password?":"పాస్‌వర్డ్ మర్చిపోయారా?","Close":"మూసివేయండి","Continue":"కొనసాగించండి","Language":"భాష","Tribal Welfare Digital Services":"గిరిజన సంక్షేమ డిజిటల్ సేవలు","Tribal Welfare Digital Services • Andhra Pradesh":"గిరిజన సంక్షేమ డిజిటల్ సేవలు • ఆంధ్రప్రదేశ్","TRIBAL WELFARE DIGITAL SERVICES":"గిరిజన సంక్షేమ డిజిటల్ సేవలు","TRIBAL DOCUMENT MANAGEMENT SYSTEM":"గిరిజన డాక్యుమెంట్ నిర్వహణ వ్యవస్థ","Application Review Outcome":"దరఖాస్తు పరిశీలన ఫలితం","TDMS - Application Verification Letter":"TDMS - దరఖాస్తు ధృవీకరణ లేఖ","Download":"డౌన్‌లోడ్","Action":"చర్య","Approve":"ఆమోదించు","Completed":"పూర్తయింది","Permission denied.":"అనుమతి లేదు.","TDMS":"టిడిఎంఎస్","Search name, document, district, mandal or village":"పేరు, పత్రం, జిల్లా, మండలం లేదా గ్రామం ద్వారా వెతకండి"
+};
+const FULL_TRANSLATIONS_EN=Object.fromEntries(Object.entries(FULL_TRANSLATIONS).map(([a,b])=>[b,a]));
+function translateWholeUI(){
+ const dict=language.value==='te'?FULL_TRANSLATIONS:FULL_TRANSLATIONS_EN;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ while(n=walker.nextNode()){
+  if(n.parentElement && ['SCRIPT','STYLE'].includes(n.parentElement.tagName)) continue;
+  if(n.__tdmsOriginal===undefined)n.__tdmsOriginal=n.nodeValue;
+  const original=n.__tdmsOriginal.trim();
+  if(!original)continue;
+  const translated=dict[original];
+  if(translated!==undefined)n.nodeValue=n.nodeValue.replace(original,translated);
+  else if(n.nodeValue.trim()!==original)n.nodeValue=n.__tdmsOriginal;
+ }
+ document.querySelectorAll('input,textarea').forEach(el=>{
+  if(el.dataset.tdmsOriginalPlaceholder===undefined)el.dataset.tdmsOriginalPlaceholder=el.placeholder||'';
+  const original=el.dataset.tdmsOriginalPlaceholder;
+  el.placeholder=dict[original]||original;
+ });
+ document.querySelectorAll('option').forEach(el=>{
+  if(el.dataset.tdmsOriginalOption===undefined)el.dataset.tdmsOriginalOption=el.textContent;
+  const original=el.dataset.tdmsOriginalOption;
+  el.textContent=dict[original]||original;
+ });
+}
+function setCoverLanguage(val){language.value=val;coverLanguage.value=val;changeLanguage();}
+function openLogoModal(){document.getElementById("logoModal").classList.remove("hidden");}
+function closeLogoModal(){document.getElementById("logoModal").classList.add("hidden");}
+function enterLogin(){coverPage.classList.add("hidden");document.querySelector("header").classList.remove("hidden");authPage.classList.remove("hidden");loginContent.classList.remove("hidden");registerPage.classList.add("hidden");forgotPage.classList.add("hidden");appPage.classList.add("hidden");}
+function backToCover(){authPage.classList.add("hidden");loginContent.classList.add("hidden");registerPage.classList.add("hidden");forgotPage.classList.add("hidden");appPage.classList.add("hidden");coverPage.classList.remove("hidden");document.querySelector("header").classList.add("hidden");}
+function changeLanguage(){
+ coverLanguage.value=language.value;
+ const headerLanguage=document.getElementById("language");if(headerLanguage)headerLanguage.value=language.value;
+ const t=T[language.value];
+ translateSchemeUI();renderRequiredProofs();
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.getAttribute("data-i18n");if(t[key])el.innerText=t[key];
+ });
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+  const key=el.getAttribute("data-i18n-placeholder");if(t[key])el.placeholder=t[key];
+ });
+ if(!document.getElementById("documents").classList.contains("hidden"))renderDocuments();
+ if(!document.getElementById("verify").classList.contains("hidden"))renderVerification();
+ translateWholeUI();
+}
+if(currentUser){coverPage.classList.add("hidden");document.querySelector("header").classList.remove("hidden");openApp();}
+</script>
+</body>
+</html>
